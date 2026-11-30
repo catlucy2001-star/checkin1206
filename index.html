@@ -6,18 +6,21 @@
   <title>12/6 讀經會考＆社區親子讀經班聯合結班報到</title>
   <style>
     :root {
-      --m-orange: #c87d55;
-      --m-orange-dark: #a9633e;
-      --m-orange-soft: #f7ece4;
-      --m-orange-border: #e6cbb9;
-      --m-sage: #5c7a6b;
-      --m-sage-soft: #eaf1ed;
-      --bg: #faf6f2;
+      --sun: #f59e0b;
+      --sun-deep: #d97706;
+      --sun-soft: #fef9c3;
+      --coral: #f97316;
+      --coral-soft: #ffedd5;
+      --mint: #10b981;
+      --mint-dark: #047857;
+      --mint-soft: #d1fae5;
+      --sky: #0ea5e9;
+      --sky-soft: #e0f2fe;
+      --bg: #fffdf7;
       --card: #ffffff;
-      --text: #2b2623;
-      --muted: #6e655f;
-      --danger-bg: #fdf0ed;
-      --danger-text: #b4432b;
+      --border: #fde047;
+      --text: #1e293b;
+      --muted: #64748b;
     }
     * { box-sizing: border-box; }
     body {
@@ -33,11 +36,12 @@
       margin: 0 auto;
     }
     .header-box {
-      background-color: var(--m-orange);
+      background-color: var(--coral);
       color: #ffffff;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 20px;
       margin-bottom: 14px;
+      border: 2px solid #fdba74;
     }
     .header-box h1 {
       margin: 0 0 6px;
@@ -48,12 +52,12 @@
       margin: 0;
       font-size: 14px;
       line-height: 1.5;
-      color: #fff8f3;
+      color: #fff7ed;
     }
     .card {
       background-color: var(--card);
-      border: 1.5px solid var(--m-orange-border);
-      border-radius: 16px;
+      border: 2px solid var(--border);
+      border-radius: 18px;
       padding: 18px;
       margin-bottom: 14px;
     }
@@ -66,24 +70,27 @@
     }
     .summary-label {
       font-size: 15px;
-      font-weight: 700;
-      color: var(--m-orange-dark);
+      font-weight: 800;
+      color: var(--coral);
     }
     .summary-numbers {
-      font-size: 26px;
-      font-weight: 800;
+      font-size: 27px;
+      font-weight: 900;
       color: var(--text);
     }
     .summary-pct {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--m-orange);
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--mint-dark);
+      background-color: var(--mint-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
       margin-left: 8px;
     }
     .progress-track {
       width: 100%;
-      height: 11px;
-      background-color: var(--m-orange-soft);
+      height: 13px;
+      background-color: var(--sun-soft);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 10px;
@@ -91,7 +98,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background-color: var(--m-orange);
+      background-color: var(--mint);
       border-radius: 999px;
       transition: width 0.25s ease;
     }
@@ -105,19 +112,19 @@
       flex-wrap: wrap;
     }
     .sync-btn {
-      background-color: var(--m-orange-soft);
-      color: var(--m-orange-dark);
-      border: 1px solid var(--m-orange-border);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 12px;
+      background-color: var(--sky-soft);
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .card-title {
       font-size: 16px;
-      font-weight: 700;
-      color: var(--m-orange-dark);
+      font-weight: 800;
+      color: var(--coral);
       margin: 0 0 12px;
     }
     label {
@@ -132,13 +139,13 @@
       font-size: 17px;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1.5px solid var(--m-orange-border);
+      border: 2px solid #fcd34d;
       background-color: #ffffff;
       color: var(--text);
     }
     input[type="text"]:focus {
       outline: none;
-      border-color: var(--m-orange);
+      border-color: var(--coral);
     }
     .family-hint {
       font-size: 13px;
@@ -153,14 +160,14 @@
       margin-bottom: 14px;
     }
     .person-card {
-      border: 1.5px solid var(--m-orange-border);
-      background-color: #fffcfa;
-      border-radius: 14px;
+      border: 2px solid #fde68a;
+      background-color: #fffef7;
+      border-radius: 16px;
       padding: 12px 14px;
     }
     .person-card.selected {
-      border-color: var(--m-orange);
-      background-color: var(--m-orange-soft);
+      border-color: var(--mint);
+      background-color: #ecfdf5;
     }
     .person-top {
       display: flex;
@@ -179,26 +186,26 @@
       cursor: pointer;
     }
     .check-label input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--m-orange);
+      width: 21px;
+      height: 21px;
+      accent-color: var(--mint);
       cursor: pointer;
     }
     .badge {
       display: inline-block;
       font-size: 12px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       margin-left: 4px;
     }
     .badge.done {
-      background-color: var(--m-sage-soft);
-      color: var(--m-sage);
+      background-color: var(--mint-soft);
+      color: var(--mint-dark);
     }
     .badge.todo {
-      background-color: var(--danger-bg);
-      color: var(--danger-text);
+      background-color: var(--coral-soft);
+      color: #c2410c;
     }
     .info-grid {
       display: grid;
@@ -220,27 +227,27 @@
     }
     .cancel-btn {
       background-color: #ffffff;
-      color: var(--danger-text);
-      border: 1px solid #e5b5aa;
+      color: #dc2626;
+      border: 1.5px solid #fca5a5;
       border-radius: 8px;
-      padding: 6px 11px;
+      padding: 5px 11px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .btn-submit {
       width: 100%;
-      background-color: var(--m-orange);
+      background-color: var(--mint);
       color: #ffffff;
       border: none;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
       font-size: 17px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
     .btn-submit:hover {
-      background-color: var(--m-orange-dark);
+      background-color: var(--mint-dark);
     }
     .btn-submit:disabled {
       opacity: 0.6;
@@ -256,28 +263,28 @@
     }
     .status-msg.ok {
       display: block;
-      background-color: var(--m-sage-soft);
-      border: 1px solid #a8c4b5;
-      color: #264234;
+      background-color: var(--mint-soft);
+      border: 1.5px solid #6ee7b7;
+      color: var(--mint-dark);
     }
     .status-msg.err {
       display: block;
-      background-color: var(--danger-bg);
-      border: 1px solid #e5b5aa;
-      color: var(--danger-text);
+      background-color: #fee2e2;
+      border: 1.5px solid #fca5a5;
+      color: #b91c1c;
     }
     .class-group {
       margin-bottom: 10px;
     }
     .class-card {
-      border: 1.5px solid var(--m-orange-border);
-      background-color: #fffcfa;
-      border-radius: 14px;
+      border: 2px solid #fde68a;
+      background-color: #fffef5;
+      border-radius: 16px;
       padding: 13px 15px;
       cursor: pointer;
     }
     .class-card.open {
-      border-color: var(--m-orange);
+      border-color: var(--coral);
       background-color: #ffffff;
     }
     .class-head {
@@ -288,7 +295,7 @@
       margin-bottom: 8px;
     }
     .class-name {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--text);
     }
@@ -299,15 +306,18 @@
       white-space: nowrap;
     }
     .class-stat span {
-      color: var(--m-orange);
+      color: var(--coral);
+      background-color: var(--coral-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
       margin-left: 6px;
     }
     .class-panel {
       display: none;
       margin-top: 8px;
-      border: 1px solid var(--m-orange-border);
-      background-color: var(--bg);
-      border-radius: 12px;
+      border: 1.5px solid #fde68a;
+      background-color: #fffdf7;
+      border-radius: 14px;
       padding: 10px;
     }
     .class-panel.open {
@@ -315,7 +325,7 @@
     }
     .roster-row {
       background-color: #ffffff;
-      border: 1px solid #ead8cb;
+      border: 1px solid #fde68a;
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 8px;
@@ -331,9 +341,9 @@
       flex-wrap: wrap;
     }
     .mini-btn {
-      background-color: var(--m-orange-soft);
-      color: var(--m-orange-dark);
-      border: 1px solid var(--m-orange-border);
+      background-color: var(--sun-soft);
+      color: var(--sun-deep);
+      border: 1px solid #fcd34d;
       border-radius: 8px;
       padding: 5px 10px;
       font-size: 12px;
@@ -391,7 +401,10 @@
   <script>
     const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwhU2GfWigFqdwUhXj2U4J2YfopGFtuYWOXMZC8ttRLOEciH5XyVz_7goAEd-98GRoA/exec";
 
-    // 依「報到系統基本資料」班級順序排列
+    // 若要保留特定班級順序，可在此列出班名（即使該班目前尚未列出個別成員也會顯示卡片）
+    const PREFERRED_CLASS_ORDER = ["白雲里", "十秀", "豐年", "社後里", "碧河里", "龍埔里", "讀樂樂"];
+
+    // 依「報到系統基本資料」分頁資料整理
     const INITIAL_ROSTER = [
       { className: "白雲里", name: "蕭金生", role: "班主任", tableNo: "主桌", examiner: "陳美吟", examRoom: "102兒童考場", award: "", familyRep: "蕭金生", cleaningArea: "10樓圓桌區域", checked: false, checkinTime: "" },
       { className: "白雲里", name: "蕭智惠", role: "班導師", tableNo: "第2桌", examiner: "陳美吟", examRoom: "102兒童考場", award: "", familyRep: "蕭金生", cleaningArea: "10樓圓桌區域", checked: false, checkinTime: "" },
@@ -435,7 +448,8 @@
       { className: "豐年", name: "趙芳靖", role: "家長", tableNo: "第5桌", examiner: "", examRoom: "102兒童考場", award: "", familyRep: "趙芳靖", cleaningArea: "102教室", checked: false, checkinTime: "" },
       { className: "豐年", name: "周玥", role: "學員", tableNo: "第5桌", examiner: "熊瑋婷", examRoom: "102兒童考場", award: "快樂讀經獎", familyRep: "熊瑋婷", cleaningArea: "102教室", checked: false, checkinTime: "" },
       { className: "豐年", name: "周芸", role: "學員", tableNo: "第5桌", examiner: "熊瑋婷", examRoom: "102兒童考場", award: "快樂讀經獎", familyRep: "熊瑋婷", cleaningArea: "102教室", checked: false, checkinTime: "" },
-      { className: "社後里", name: "許玉鈴", role: "班導師", tableNo: "第5桌", examiner: "", examRoom: "102兒童考場", award: "", familyRep: "陳權信", cleaningArea: "103+105", checked: false, checkinTime: "" }
+      { className: "社後里", name: "許玉鈴", role: "班導師", tableNo: "第5桌", examiner: "", examRoom: "102兒童考場", award: "", familyRep: "陳權信", cleaningArea: "103+105", checked: false, checkinTime: "" },
+      { className: "社後里", name: "陳權信", role: "師資", tableNo: "第5桌", examiner: "", examRoom: "102兒童考場", award: "", familyRep: "陳權信", cleaningArea: "103+105", checked: false, checkinTime: "" }
     ];
 
     let members = INITIAL_ROSTER.map(m => ({ ...m }));
@@ -481,7 +495,6 @@
 
       if (baseMatches.length === 0) return [];
 
-      // 收集關聯的家庭代表名稱（含查詢本人姓名與其 familyRep）
       const familyReps = new Set();
       baseMatches.forEach(m => {
         if (m.familyRep) familyReps.add(m.familyRep.trim());
@@ -678,7 +691,6 @@
           return m;
         });
 
-        // 送出後清空勾選狀態，方便下一位家長操作
         selectedKeys.clear();
         renderSummaryAndClasses();
         renderFamilyCards();
@@ -710,6 +722,14 @@
 
       const classOrder = [];
       const classMap = new Map();
+
+      PREFERRED_CLASS_ORDER.forEach(c => {
+        if (!classMap.has(c)) {
+          classOrder.push(c);
+          classMap.set(c, []);
+        }
+      });
+
       members.forEach(m => {
         const cls = m.className || "未分類";
         if (!classMap.has(cls)) {
@@ -741,75 +761,78 @@
           <div class="progress-track" style="height:8px; margin-bottom:4px;">
             <div class="progress-fill" style="width:${pct}%;"></div>
           </div>
-          <div style="font-size:12px; color:#6e655f;">${isOpen ? "點擊收合名單" : "點擊在下方展開名單（未到排前面）"}</div>
+          <div style="font-size:12px; color:#64748b;">${isOpen ? "點擊收合名單" : "點擊在下方展開名單（未到排前面）"}</div>
         `;
 
         const panel = document.createElement("div");
         panel.className = `class-panel ${isOpen ? "open" : ""}`;
 
-        // 未到排前面，已報到排後面
         const sortedMembers = [...list].sort((a, b) => Number(a.checked) - Number(b.checked));
 
-        sortedMembers.forEach(item => {
-          const row = document.createElement("div");
-          row.className = "roster-row";
+        if (sortedMembers.length === 0) {
+          panel.innerHTML = `<div style="font-size:13px; color:#64748b; padding:6px;">目前尚未列出本班人員明細。</div>`;
+        } else {
+          sortedMembers.forEach(item => {
+            const row = document.createElement("div");
+            row.className = "roster-row";
 
-          const top = document.createElement("div");
-          top.className = "roster-top";
+            const top = document.createElement("div");
+            top.className = "roster-top";
 
-          const titleLeft = document.createElement("div");
-          titleLeft.innerHTML = `
-            <strong>${item.name}</strong>
-            <span class="badge" style="background:#f7ece4; color:#a9633e;">${item.role || "人員"}</span>
-            ${item.checked
-              ? `<span class="badge done">已報到 ${item.checkinTime || ""}</span>`
-              : `<span class="badge todo">未報到</span>`}
-          `;
+            const titleLeft = document.createElement("div");
+            titleLeft.innerHTML = `
+              <strong>${item.name}</strong>
+              <span class="badge" style="background:#fef9c3; color:#b45309;">${item.role || "人員"}</span>
+              ${item.checked
+                ? `<span class="badge done">已報到 ${item.checkinTime || ""}</span>`
+                : `<span class="badge todo">未報到</span>`}
+            `;
 
-          const btnGroup = document.createElement("div");
-          btnGroup.style.display = "flex";
-          btnGroup.style.gap = "6px";
+            const btnGroup = document.createElement("div");
+            btnGroup.style.display = "flex";
+            btnGroup.style.gap = "6px";
 
-          const pickBtn = document.createElement("button");
-          pickBtn.type = "button";
-          pickBtn.className = "mini-btn";
-          pickBtn.textContent = "查詢／帶入";
-          pickBtn.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            selectedKeys.clear();
-            nameInput.value = item.name;
-            renderFamilyCards();
-            document.getElementById("checkinCard").scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-
-          btnGroup.appendChild(pickBtn);
-
-          if (item.checked) {
-            const cancelBtn = document.createElement("button");
-            cancelBtn.type = "button";
-            cancelBtn.className = "cancel-btn";
-            cancelBtn.textContent = "取消報到";
-            cancelBtn.addEventListener("click", (ev) => {
+            const pickBtn = document.createElement("button");
+            pickBtn.type = "button";
+            pickBtn.className = "mini-btn";
+            pickBtn.textContent = "查詢／帶入";
+            pickBtn.addEventListener("click", (ev) => {
               ev.stopPropagation();
-              handleCancelCheckin(item);
+              selectedKeys.clear();
+              nameInput.value = item.name;
+              renderFamilyCards();
+              document.getElementById("checkinCard").scrollIntoView({ behavior: "smooth", block: "start" });
             });
-            btnGroup.appendChild(cancelBtn);
-          }
 
-          top.appendChild(titleLeft);
-          top.appendChild(btnGroup);
+            btnGroup.appendChild(pickBtn);
 
-          const sub = document.createElement("div");
-          sub.style.fontSize = "12.5px";
-          sub.style.color = "#6e655f";
-          sub.style.marginTop = "5px";
-          sub.style.lineHeight = "1.5";
-          sub.textContent = `桌次：${item.tableNo || "未指定"} ｜ 主考官：${item.examiner || "未指定"} ｜ 考場：${item.examRoom || "未指定"} ｜ 打掃：${item.cleaningArea || "未指定"} ｜ 家庭代表：${item.familyRep || "未指定"}${item.award ? ` ｜ 獎項：${item.award}` : ""}`;
+            if (item.checked) {
+              const cancelBtn = document.createElement("button");
+              cancelBtn.type = "button";
+              cancelBtn.className = "cancel-btn";
+              cancelBtn.textContent = "取消報到";
+              cancelBtn.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                handleCancelCheckin(item);
+              });
+              btnGroup.appendChild(cancelBtn);
+            }
 
-          row.appendChild(top);
-          row.appendChild(sub);
-          panel.appendChild(row);
-        });
+            top.appendChild(titleLeft);
+            top.appendChild(btnGroup);
+
+            const sub = document.createElement("div");
+            sub.style.fontSize = "12.5px";
+            sub.style.color = "#64748b";
+            sub.style.marginTop = "5px";
+            sub.style.lineHeight = "1.5";
+            sub.textContent = `桌次：${item.tableNo || "未指定"} ｜ 主考官：${item.examiner || "未指定"} ｜ 考場：${item.examRoom || "未指定"} ｜ 打掃：${item.cleaningArea || "未指定"} ｜ 家庭代表：${item.familyRep || "未指定"}${item.award ? ` ｜ 獎項：${item.award}` : ""}`;
+
+            row.appendChild(top);
+            row.appendChild(sub);
+            panel.appendChild(row);
+          });
+        }
 
         card.addEventListener("click", () => {
           expandedClass = expandedClass === cls ? null : cls;
