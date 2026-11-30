@@ -29,28 +29,28 @@
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px;
+      padding: 14px;
     }
     .app {
-      max-width: 620px;
+      max-width: 680px;
       margin: 0 auto;
     }
     .header-box {
       background-color: var(--pine);
       color: #ffffff;
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px 20px;
       margin-bottom: 14px;
       border: 2px solid #86efac;
     }
     .header-box h1 {
       margin: 0 0 6px;
-      font-size: 21px;
+      font-size: 20px;
       line-height: 1.35;
     }
     .header-box p {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.5;
       color: #f0fdf4;
     }
@@ -58,39 +58,46 @@
       background-color: var(--card);
       border: 2px solid var(--border);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 14px;
     }
     .summary-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 12px;
     }
     .summary-label {
       font-size: 15px;
       font-weight: 800;
       color: var(--pine-dark);
     }
+    .summary-stat-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
     .summary-numbers {
-      font-size: 27px;
+      font-size: 24px;
       font-weight: 900;
       color: var(--text);
+      letter-spacing: 0.5px;
     }
     .summary-pct {
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 900;
       color: var(--berry-dark);
       background-color: var(--gold-soft);
       border: 1px solid #fde047;
-      padding: 2px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-left: 8px;
+      white-space: nowrap;
     }
     .progress-track {
       width: 100%;
-      height: 13px;
+      height: 12px;
       background-color: #f1f5f9;
       border-radius: 999px;
       overflow: hidden;
@@ -274,55 +281,105 @@
       border: 1.5px solid #fca5a5;
       color: var(--berry-dark);
     }
-    .class-group {
-      margin-bottom: 10px;
+
+    /* 正方形卡片網格：手機左右各 2 格並排，寬螢幕 4 格並排 */
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-    .class-card {
-      border: 2px solid #dcfce7;
+    @media (min-width: 640px) {
+      .class-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .sq-card {
+      aspect-ratio: 1 / 1;
+      border: 2px solid #bbf7d0;
       background-color: #fcfdfb;
       border-radius: 16px;
-      padding: 13px 15px;
+      padding: 12px;
       cursor: pointer;
-    }
-    .class-card.open {
-      border-color: var(--pine);
-      background-color: #ffffff;
-    }
-    .class-head {
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
+      text-align: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .sq-card:hover {
+      border-color: var(--pine);
+    }
+    .sq-card.open {
+      border-color: var(--berry);
+      background-color: #fff5f5;
+    }
+    .sq-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .sq-stat-wrap {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 6px;
     }
-    .class-name {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .class-stat {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .class-stat span {
+    .sq-ratio {
+      font-size: 18px;
+      font-weight: 900;
       color: var(--pine-dark);
-      background-color: var(--pine-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-left: 6px;
     }
+    .sq-pct {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--berry-dark);
+      background-color: var(--gold-soft);
+      border: 1px solid #fde047;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .sq-foot {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* 展開的名單面板跨滿整列 */
     .class-panel {
+      grid-column: 1 / -1;
       display: none;
-      margin-top: 8px;
-      border: 1.5px solid #bbf7d0;
+      border: 2px solid #86efac;
       background-color: #fdfaf2;
-      border-radius: 14px;
-      padding: 10px;
+      border-radius: 16px;
+      padding: 12px;
     }
     .class-panel.open {
       display: block;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #bbf7d0;
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--pine-dark);
+    }
+    .close-panel-btn {
+      background-color: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
     .roster-row {
       background-color: #ffffff;
@@ -351,6 +408,12 @@
       font-weight: 700;
       cursor: pointer;
     }
+    @media (max-width: 420px) {
+      .summary-numbers { font-size: 22px; }
+      .summary-pct { font-size: 15px; padding: 2px 9px; }
+      .sq-name { font-size: 14.5px; }
+      .sq-ratio { font-size: 16.5px; }
+    }
   </style>
 </head>
 <body>
@@ -360,11 +423,11 @@
       <p>完全連動「報到系統基本資料」名單與人數；輸入姓名可帶出同家庭代表家人，勾選後送出報到。</p>
     </div>
 
-    <!-- 1. 全場總覽卡（完全依試算表同步名單自動計算） -->
+    <!-- 1. 全場總覽卡 -->
     <div class="card">
       <div class="summary-top">
         <div class="summary-label">全場總出席進度（實到／應到）</div>
-        <div>
+        <div class="summary-stat-group">
           <span id="totalRatioText" class="summary-numbers">載入中...</span>
           <span id="totalPctText" class="summary-pct">0%</span>
         </div>
@@ -378,7 +441,7 @@
       </div>
     </div>
 
-    <!-- 2. 報到操作區（只留姓名輸入，帶出關聯家人並由家長自行勾選） -->
+    <!-- 2. 報到操作區 -->
     <div class="card" id="checkinCard">
       <div class="card-title">姓名報到查詢</div>
       <label for="nameInput">姓名</label>
@@ -392,10 +455,10 @@
       <div id="statusMsg" class="status-msg"></div>
     </div>
 
-    <!-- 3. 各讀經班應到／實到卡片（依試算表班級順序自動計算，點選在下方展開名單） -->
+    <!-- 3. 各區塊應到／實到正方形卡片 -->
     <div class="card">
-      <div class="card-title">各讀經班應到／實到（依試算表名單自動計算，未到排前面）</div>
-      <div id="classCardsContainer"></div>
+      <div class="card-title">各區塊應到／實到（點選方塊展開名單，未到排前面）</div>
+      <div id="classGridContainer" class="class-grid"></div>
     </div>
   </div>
 
@@ -418,7 +481,7 @@
     const familyCards = document.getElementById("familyCards");
     const submitCheckinBtn = document.getElementById("submitCheckinBtn");
     const statusMsg = document.getElementById("statusMsg");
-    const classCardsContainer = document.getElementById("classCardsContainer");
+    const classGridContainer = document.getElementById("classGridContainer");
 
     function personKey(p) {
       return `${p.className || ""}__${p.name || ""}`;
@@ -661,6 +724,67 @@
       }
     });
 
+    function buildRosterRow(item) {
+      const row = document.createElement("div");
+      row.className = "roster-row";
+
+      const top = document.createElement("div");
+      top.className = "roster-top";
+
+      const titleLeft = document.createElement("div");
+      titleLeft.innerHTML = `
+        <strong>${item.name}</strong>
+        <span class="badge" style="background:#fef9c3; color:#854d0e;">${item.role || "人員"}</span>
+        ${item.checked
+          ? `<span class="badge done">已報到 ${item.checkinTime || ""}</span>`
+          : `<span class="badge todo">未報到</span>`}
+      `;
+
+      const btnGroup = document.createElement("div");
+      btnGroup.style.display = "flex";
+      btnGroup.style.gap = "6px";
+
+      const pickBtn = document.createElement("button");
+      pickBtn.type = "button";
+      pickBtn.className = "mini-btn";
+      pickBtn.textContent = "查詢／帶入";
+      pickBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        selectedKeys.clear();
+        nameInput.value = item.name;
+        renderFamilyCards();
+        document.getElementById("checkinCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      btnGroup.appendChild(pickBtn);
+
+      if (item.checked) {
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "cancel-btn";
+        cancelBtn.textContent = "取消報到";
+        cancelBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          handleCancelCheckin(item);
+        });
+        btnGroup.appendChild(cancelBtn);
+      }
+
+      top.appendChild(titleLeft);
+      top.appendChild(btnGroup);
+
+      const sub = document.createElement("div");
+      sub.style.fontSize = "12.5px";
+      sub.style.color = "#6b7280";
+      sub.style.marginTop = "5px";
+      sub.style.lineHeight = "1.5";
+      sub.textContent = `桌次：${item.tableNo || "未指定"} ｜ 主考官：${item.examiner || "未指定"} ｜ 考場：${item.examRoom || "未指定"} ｜ 打掃：${item.cleaningArea || "未指定"} ｜ 家庭代表：${item.familyRep || "未指定"}${item.award ? ` ｜ 獎項：${item.award}` : ""}`;
+
+      row.appendChild(top);
+      row.appendChild(sub);
+      return row;
+    }
+
     function renderSummaryAndClasses() {
       const totalExpected = members.length;
       const totalChecked = members.filter(m => m.checked).length;
@@ -682,110 +806,81 @@
         classMap.get(cls).push(m);
       });
 
-      classCardsContainer.innerHTML = "";
+      classGridContainer.innerHTML = "";
 
       if (classOrder.length === 0) {
-        classCardsContainer.innerHTML = `<div style="font-size:14px; color:#6b7280;">目前尚未取得試算表名單，請按「立即同步實到」。</div>`;
+        classGridContainer.innerHTML = `<div style="grid-column: 1 / -1; font-size:14px; color:#6b7280;">目前尚未取得試算表名單，請按「立即同步實到」。</div>`;
         return;
       }
 
-      classOrder.forEach(cls => {
+      const colsPerRow = window.innerWidth >= 640 ? 4 : 2;
+
+      classOrder.forEach((cls, idx) => {
         const list = classMap.get(cls) || [];
         const expected = list.length;
         const checked = list.filter(m => m.checked).length;
         const pct = expected > 0 ? Math.round((checked / expected) * 100) : 0;
         const isOpen = expandedClass === cls;
 
-        const group = document.createElement("div");
-        group.className = "class-group";
-
-        const card = document.createElement("div");
-        card.className = `class-card ${isOpen ? "open" : ""}`;
-        card.innerHTML = `
-          <div class="class-head">
-            <div class="class-name">${cls}</div>
-            <div class="class-stat">${checked} / ${expected}<span>${pct}%</span></div>
+        const sqCard = document.createElement("div");
+        sqCard.className = `sq-card ${isOpen ? "open" : ""}`;
+        sqCard.innerHTML = `
+          <div class="sq-name">${cls}</div>
+          <div class="sq-stat-wrap">
+            <div class="sq-ratio">${checked} / ${expected}</div>
+            <div class="sq-pct">${pct}%</div>
           </div>
-          <div class="progress-track" style="height:8px; margin-bottom:4px;">
-            <div class="progress-fill" style="width:${pct}%;"></div>
-          </div>
-          <div style="font-size:12px; color:#6b7280;">${isOpen ? "點擊收合名單" : "點擊在下方展開名單（未到排前面）"}</div>
+          <div class="sq-foot">${isOpen ? "點擊收合" : "點開名單"}</div>
         `;
 
-        const panel = document.createElement("div");
-        panel.className = `class-panel ${isOpen ? "open" : ""}`;
-
-        const sortedMembers = [...list].sort((a, b) => Number(a.checked) - Number(b.checked));
-
-        sortedMembers.forEach(item => {
-          const row = document.createElement("div");
-          row.className = "roster-row";
-
-          const top = document.createElement("div");
-          top.className = "roster-top";
-
-          const titleLeft = document.createElement("div");
-          titleLeft.innerHTML = `
-            <strong>${item.name}</strong>
-            <span class="badge" style="background:#fef9c3; color:#854d0e;">${item.role || "人員"}</span>
-            ${item.checked
-              ? `<span class="badge done">已報到 ${item.checkinTime || ""}</span>`
-              : `<span class="badge todo">未報到</span>`}
-          `;
-
-          const btnGroup = document.createElement("div");
-          btnGroup.style.display = "flex";
-          btnGroup.style.gap = "6px";
-
-          const pickBtn = document.createElement("button");
-          pickBtn.type = "button";
-          pickBtn.className = "mini-btn";
-          pickBtn.textContent = "查詢／帶入";
-          pickBtn.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            selectedKeys.clear();
-            nameInput.value = item.name;
-            renderFamilyCards();
-            document.getElementById("checkinCard").scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-
-          btnGroup.appendChild(pickBtn);
-
-          if (item.checked) {
-            const cancelBtn = document.createElement("button");
-            cancelBtn.type = "button";
-            cancelBtn.className = "cancel-btn";
-            cancelBtn.textContent = "取消報到";
-            cancelBtn.addEventListener("click", (ev) => {
-              ev.stopPropagation();
-              handleCancelCheckin(item);
-            });
-            btnGroup.appendChild(cancelBtn);
-          }
-
-          top.appendChild(titleLeft);
-          top.appendChild(btnGroup);
-
-          const sub = document.createElement("div");
-          sub.style.fontSize = "12.5px";
-          sub.style.color = "#6b7280";
-          sub.style.marginTop = "5px";
-          sub.style.lineHeight = "1.5";
-          sub.textContent = `桌次：${item.tableNo || "未指定"} ｜ 主考官：${item.examiner || "未指定"} ｜ 考場：${item.examRoom || "未指定"} ｜ 打掃：${item.cleaningArea || "未指定"} ｜ 家庭代表：${item.familyRep || "未指定"}${item.award ? ` ｜ 獎項：${item.award}` : ""}`;
-
-          row.appendChild(top);
-          row.appendChild(sub);
-          panel.appendChild(row);
-        });
-
-        card.addEventListener("click", () => {
+        sqCard.addEventListener("click", () => {
           expandedClass = expandedClass === cls ? null : cls;
           renderSummaryAndClasses();
         });
 
-        group.appendChild(card);
-        group.appendChild(panel);
-        classCardsContainer.appendChild(group);
+        classGridContainer.appendChild(sqCard);
+
+        // 當目前展開的班級位於這一列的最後一個，或已是最後一個方塊時，插入跨滿整列的展開面板
+        const isEndOfRow = ((idx + 1) % colsPerRow === 0) || (idx === classOrder.length - 1);
+        if (isEndOfRow && expandedClass) {
+          const openIndex = classOrder.indexOf(expandedClass);
+          const openRow = Math.floor(openIndex / colsPerRow);
+          const currentRow = Math.floor(idx / colsPerRow);
+
+          if (openRow === currentRow) {
+            const openList = classMap.get(expandedClass) || [];
+            const sortedMembers = [...openList].sort((a, b) => Number(a.checked) - Number(b.checked));
+
+            const panel = document.createElement("div");
+            panel.className = "class-panel open";
+
+            const header = document.createElement("div");
+            header.className = "panel-header";
+
+            const title = document.createElement("div");
+            title.className = "panel-title";
+            title.textContent = `${expandedClass} 名單（未到排前面）`;
+
+            const closeBtn = document.createElement("button");
+            closeBtn.type = "button";
+            closeBtn.className = "close-panel-btn";
+            closeBtn.textContent = "收合";
+            closeBtn.addEventListener("click", () => {
+              expandedClass = null;
+              renderSummaryAndClasses();
+            });
+
+            header.appendChild(title);
+            header.appendChild(closeBtn);
+            panel.appendChild(header);
+
+            sortedMembers.forEach(item => {
+              panel.appendChild(buildRosterRow(item));
+            });
+
+            classGridContainer.appendChild(panel);
+          }
+        }
       });
     }
 
@@ -836,6 +931,9 @@
     });
 
     syncBtn.addEventListener("click", syncFromSheet);
+    window.addEventListener("resize", () => {
+      if (members.length > 0) renderSummaryAndClasses();
+    });
 
     syncFromSheet();
     setInterval(syncFromSheet, 20000);
