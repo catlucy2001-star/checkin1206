@@ -6,22 +6,24 @@
   <title>12/6 讀經會考＆社區親子讀經班聯合結班報到</title>
   <style>
     :root {
-      --amber: #d97706;
-      --amber-light: #fef3c7;
-      --teal: #0f766e;
-      --teal-dark: #115e59;
-      --teal-light: #ccfbf1;
-      --bg: #fffbeb;
+      --m-orange: #c87d55;
+      --m-orange-dark: #a9633e;
+      --m-orange-soft: #f7ece4;
+      --m-orange-border: #e6cbb9;
+      --m-sage: #5c7a6b;
+      --m-sage-soft: #eaf1ed;
+      --bg: #faf6f2;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #fde68a;
+      --text: #2b2623;
+      --muted: #6e655f;
+      --danger-bg: #fdf0ed;
+      --danger-text: #b4432b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: linear-gradient(180deg, #fffbeb 0%, #f0fdfa 100%);
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 16px;
@@ -30,69 +32,58 @@
       max-width: 620px;
       margin: 0 auto;
     }
-    .banner {
-      background: linear-gradient(135deg, #d97706 0%, #f59e0b 48%, #0f766e 100%);
+    .header-box {
+      background-color: var(--m-orange);
       color: #ffffff;
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 20px;
-      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.16);
       margin-bottom: 14px;
     }
-    .banner-tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.22);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .banner h1 {
+    .header-box h1 {
       margin: 0 0 6px;
       font-size: 21px;
       line-height: 1.35;
     }
-    .banner p {
+    .header-box p {
       margin: 0;
       font-size: 14px;
-      opacity: 0.96;
       line-height: 1.5;
+      color: #fff8f3;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background-color: var(--card);
+      border: 1.5px solid var(--m-orange-border);
+      border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 6px 20px rgba(217, 119, 6, 0.08);
       margin-bottom: 14px;
     }
     .summary-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 10px;
     }
     .summary-label {
       font-size: 15px;
       font-weight: 700;
-      color: var(--teal-dark);
+      color: var(--m-orange-dark);
     }
     .summary-numbers {
       font-size: 26px;
       font-weight: 800;
-      color: #111827;
+      color: var(--text);
     }
     .summary-pct {
       font-size: 20px;
       font-weight: 800;
-      color: var(--amber);
+      color: var(--m-orange);
       margin-left: 8px;
     }
     .progress-track {
       width: 100%;
-      height: 12px;
-      background: #f3f4f6;
+      height: 11px;
+      background-color: var(--m-orange-soft);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 10px;
@@ -100,7 +91,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #f59e0b 0%, #0f766e 100%);
+      background-color: var(--m-orange);
       border-radius: 999px;
       transition: width 0.25s ease;
     }
@@ -114,11 +105,11 @@
       flex-wrap: wrap;
     }
     .sync-btn {
-      background: var(--teal-light);
-      color: var(--teal-dark);
-      border: 1px solid #5eead4;
+      background-color: var(--m-orange-soft);
+      color: var(--m-orange-dark);
+      border: 1px solid var(--m-orange-border);
       border-radius: 8px;
-      padding: 5px 10px;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -126,81 +117,130 @@
     .card-title {
       font-size: 16px;
       font-weight: 700;
-      color: var(--teal-dark);
+      color: var(--m-orange-dark);
       margin: 0 0 12px;
-    }
-    .field {
-      margin-bottom: 12px;
     }
     label {
       display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: #374151;
-      margin-bottom: 5px;
-    }
-    input, select, textarea {
-      width: 100%;
-      font-size: 16px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1.5px solid #d1d5db;
-      background: #ffffff;
-      color: var(--text);
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
-    }
-    .detail-panel {
-      background: #f0fdfa;
-      border: 1.5px solid #5eead4;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-      display: none;
-    }
-    .detail-header {
       font-size: 15px;
       font-weight: 700;
-      color: var(--teal-dark);
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input[type="text"] {
+      width: 100%;
+      font-size: 17px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--m-orange-border);
+      background-color: #ffffff;
+      color: var(--text);
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--m-orange);
+    }
+    .family-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 12px;
+      line-height: 1.5;
+    }
+    .family-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .person-card {
+      border: 1.5px solid var(--m-orange-border);
+      background-color: #fffcfa;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .person-card.selected {
+      border-color: var(--m-orange);
+      background-color: var(--m-orange-soft);
+    }
+    .person-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 8px;
     }
-    .detail-grid {
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--m-orange);
+      cursor: pointer;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .badge.done {
+      background-color: var(--m-sage-soft);
+      color: var(--m-sage);
+    }
+    .badge.todo {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+    }
+    .info-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px 10px;
+      gap: 6px 10px;
       font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
     }
-    .detail-item {
-      background: #ffffff;
-      border: 1px solid #ccfbf1;
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-    .detail-label {
-      font-size: 12px;
+    .info-cell span {
       color: var(--muted);
       font-weight: 600;
     }
-    .detail-val {
-      font-size: 14px;
-      color: #111827;
+    .person-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .cancel-btn {
+      background-color: #ffffff;
+      color: var(--danger-text);
+      border: 1px solid #e5b5aa;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-top: 2px;
+      cursor: pointer;
     }
     .btn-submit {
       width: 100%;
-      background: linear-gradient(135deg, #0f766e, #115e59);
+      background-color: var(--m-orange);
       color: #ffffff;
       border: none;
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 14px;
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.24);
+    }
+    .btn-submit:hover {
+      background-color: var(--m-orange-dark);
     }
     .btn-submit:disabled {
       opacity: 0.6;
@@ -216,31 +256,29 @@
     }
     .status-msg.ok {
       display: block;
-      background: #ecfdf5;
-      border: 1px solid #6ee7b7;
-      color: #065f46;
+      background-color: var(--m-sage-soft);
+      border: 1px solid #a8c4b5;
+      color: #264234;
     }
     .status-msg.err {
       display: block;
-      background: #fef2f2;
-      border: 1px solid #fca5a5;
-      color: #991b1b;
+      background-color: var(--danger-bg);
+      border: 1px solid #e5b5aa;
+      color: var(--danger-text);
     }
     .class-group {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .class-card {
-      border: 1.5px solid #fde68a;
-      background: #fffdf5;
-      border-radius: 16px;
-      padding: 14px 16px;
+      border: 1.5px solid var(--m-orange-border);
+      background-color: #fffcfa;
+      border-radius: 14px;
+      padding: 13px 15px;
       cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .class-card.open {
-      border-color: var(--teal);
-      background: #ffffff;
-      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.1);
+      border-color: var(--m-orange);
+      background-color: #ffffff;
     }
     .class-head {
       display: flex;
@@ -250,98 +288,68 @@
       margin-bottom: 8px;
     }
     .class-name {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
-      color: #111827;
+      color: var(--text);
     }
     .class-stat {
       font-size: 15px;
       font-weight: 800;
-      color: var(--teal-dark);
+      color: var(--text);
       white-space: nowrap;
     }
     .class-stat span {
-      color: var(--amber);
+      color: var(--m-orange);
       margin-left: 6px;
     }
-    .class-expand-panel {
+    .class-panel {
       display: none;
       margin-top: 8px;
-      border: 1px solid #d1fae5;
-      background: #f9fafb;
-      border-radius: 14px;
-      padding: 10px 12px;
+      border: 1px solid var(--m-orange-border);
+      background-color: var(--bg);
+      border-radius: 12px;
+      padding: 10px;
     }
-    .class-expand-panel.open {
+    .class-panel.open {
       display: block;
     }
-    .member-row {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
+    .roster-row {
+      background-color: #ffffff;
+      border: 1px solid #ead8cb;
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 8px;
+    }
+    .roster-row:last-child {
+      margin-bottom: 0;
+    }
+    .roster-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .member-row:last-child {
-      margin-bottom: 0;
-    }
-    .member-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #111827;
-    }
-    .badge {
-      display: inline-block;
+    .mini-btn {
+      background-color: var(--m-orange-soft);
+      color: var(--m-orange-dark);
+      border: 1px solid var(--m-orange-border);
+      border-radius: 8px;
+      padding: 5px 10px;
       font-size: 12px;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-left: 6px;
-    }
-    .badge.role {
-      background: var(--teal-light);
-      color: var(--teal-dark);
-    }
-    .badge.uncheck {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-    .badge.checked {
-      background: #fef3c7;
-      color: #b45309;
-    }
-    .member-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.5;
-    }
-    .btn-pick {
-      background: linear-gradient(135deg, #d97706, #b45309);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="banner">
-      <div class="banner-tag">暖冬溫馨版・手機報到系統</div>
-      <h1>12/6 讀經會考＆社區親子讀經班聯合結班</h1>
-      <p>上方可查詢姓名並完成報到；下方依班級順序顯示各班應到／實到，點選班級卡片即可在下方展開名單。</p>
+    <div class="header-box">
+      <h1>12/6 讀經會考＆社區親子讀經班聯合結班報到</h1>
+      <p>輸入 1 位姓名即可帶出同家庭代表家人，請自行勾選出席人員後送出報到。</p>
     </div>
 
-    <!-- 1. 上方全場總覽卡 -->
+    <!-- 1. 全場總覽卡 -->
     <div class="card">
       <div class="summary-top">
         <div class="summary-label">全場總出席進度（實到／應到）</div>
@@ -359,69 +367,23 @@
       </div>
     </div>
 
-    <!-- 2. 上方報到操作區 -->
+    <!-- 2. 報到操作區（只留姓名輸入，帶出關聯家人並由家長自行勾選） -->
     <div class="card" id="checkinCard">
-      <div class="card-title">報到操作區（輸入姓名即時顯示全部資料）</div>
+      <div class="card-title">姓名報到查詢</div>
+      <label for="nameInput">姓名</label>
+      <input id="nameInput" type="text" list="nameDatalist" placeholder="請輸入姓名（例如：許玉鈴）" autocomplete="off" />
+      <datalist id="nameDatalist"></datalist>
 
-      <form id="checkinForm">
-        <div class="field">
-          <label for="formName">姓名 *</label>
-          <input id="formName" type="text" list="nameDatalist" placeholder="例如：許玉鈴" autocomplete="off" required />
-          <datalist id="nameDatalist"></datalist>
-        </div>
+      <div id="familyHint" class="family-hint">輸入姓名後，將顯示本人與同家庭代表關聯人員的完整資料，請勾選要報到的人員。</div>
+      <div id="familyCards" class="family-cards"></div>
 
-        <div id="detailPanel" class="detail-panel">
-          <div id="detailHeader" class="detail-header"></div>
-          <div id="detailGrid" class="detail-grid"></div>
-        </div>
-
-        <div class="field">
-          <label for="formClass">讀經班班名 *</label>
-          <input id="formClass" type="text" placeholder="例如：社後里、白雲里、十秀、豐年" required />
-        </div>
-
-        <div class="field">
-          <label for="formRole">職責／角色 *</label>
-          <select id="formRole" required>
-            <option value="學員">學員</option>
-            <option value="家長">家長</option>
-            <option value="陪同">陪同</option>
-            <option value="師資">師資</option>
-            <option value="班導師">班導師</option>
-            <option value="班主任">班主任</option>
-            <option value="工作人員">工作人員</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="formTable">用餐桌次</label>
-          <input id="formTable" type="text" placeholder="例如：第5桌、主桌" />
-        </div>
-
-        <div class="field">
-          <label for="formExam">考場</label>
-          <input id="formExam" type="text" placeholder="例如：102兒童考場" />
-        </div>
-
-        <div class="field">
-          <label for="formClean">結束打掃區域</label>
-          <input id="formClean" type="text" placeholder="例如：103+105、10樓圓桌區域" />
-        </div>
-
-        <div class="field">
-          <label for="formNote">備註（主考官／獎項／家庭代表／同行說明）</label>
-          <textarea id="formNote" rows="2" placeholder="可填寫同行家人、特殊飲食或備註事項"></textarea>
-        </div>
-
-        <button id="submitBtn" class="btn-submit" type="submit">送出報到</button>
-      </form>
-
+      <button type="button" id="submitCheckinBtn" class="btn-submit" style="display:none;">送出勾選人員報到</button>
       <div id="statusMsg" class="status-msg"></div>
     </div>
 
-    <!-- 3. 下方各讀經班應到／實到卡片（依試算表班級順序排列，點選在下方展開名單） -->
+    <!-- 3. 各讀經班應到／實到卡片（依試算表班級順序排列，點選在下方展開名單） -->
     <div class="card">
-      <div class="card-title">各讀經班應到／實到（點選班級卡片展開名單，未到排前面）</div>
+      <div class="card-title">各讀經班應到／實到（點選班級在下方展開，未到排前面）</div>
       <div id="classCardsContainer"></div>
     </div>
   </div>
@@ -429,7 +391,7 @@
   <script>
     const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwhU2GfWigFqdwUhXj2U4J2YfopGFtuYWOXMZC8ttRLOEciH5XyVz_7goAEd-98GRoA/exec";
 
-    // 依「報到系統基本資料」分頁現有班級順序排列
+    // 依「報到系統基本資料」班級順序排列
     const INITIAL_ROSTER = [
       { className: "白雲里", name: "蕭金生", role: "班主任", tableNo: "主桌", examiner: "陳美吟", examRoom: "102兒童考場", award: "", familyRep: "蕭金生", cleaningArea: "10樓圓桌區域", checked: false, checkinTime: "" },
       { className: "白雲里", name: "蕭智惠", role: "班導師", tableNo: "第2桌", examiner: "陳美吟", examRoom: "102兒童考場", award: "", familyRep: "蕭金生", cleaningArea: "10樓圓桌區域", checked: false, checkinTime: "" },
@@ -478,28 +440,25 @@
 
     let members = INITIAL_ROSTER.map(m => ({ ...m }));
     let expandedClass = null;
+    let selectedKeys = new Set();
 
     const totalRatioText = document.getElementById("totalRatioText");
     const totalPctText = document.getElementById("totalPctText");
     const totalProgressBar = document.getElementById("totalProgressBar");
     const lastSyncText = document.getElementById("lastSyncText");
     const syncBtn = document.getElementById("syncBtn");
+
+    const nameInput = document.getElementById("nameInput");
+    const nameDatalist = document.getElementById("nameDatalist");
+    const familyHint = document.getElementById("familyHint");
+    const familyCards = document.getElementById("familyCards");
+    const submitCheckinBtn = document.getElementById("submitCheckinBtn");
+    const statusMsg = document.getElementById("statusMsg");
     const classCardsContainer = document.getElementById("classCardsContainer");
 
-    const nameDatalist = document.getElementById("nameDatalist");
-    const detailPanel = document.getElementById("detailPanel");
-    const detailHeader = document.getElementById("detailHeader");
-    const detailGrid = document.getElementById("detailGrid");
-
-    const formName = document.getElementById("formName");
-    const formClass = document.getElementById("formClass");
-    const formRole = document.getElementById("formRole");
-    const formTable = document.getElementById("formTable");
-    const formExam = document.getElementById("formExam");
-    const formClean = document.getElementById("formClean");
-    const formNote = document.getElementById("formNote");
-    const submitBtn = document.getElementById("submitBtn");
-    const statusMsg = document.getElementById("statusMsg");
+    function personKey(p) {
+      return `${p.className || ""}__${p.name || ""}`;
+    }
 
     function initNameDatalist() {
       const names = Array.from(new Set(members.map(m => m.name).filter(Boolean)));
@@ -511,75 +470,232 @@
       });
     }
 
-    function renderDetailPanel(item) {
-      if (!item) {
-        detailPanel.style.display = "none";
-        return;
-      }
-      detailPanel.style.display = "block";
-      detailHeader.textContent = `${item.name}（${item.className || "未填班名"}・${item.role || "未填角色"}）完整資訊`;
+    function findRelatedFamily(queryName) {
+      const q = (queryName || "").trim();
+      if (!q) return [];
 
-      const fields = [
-        { label: "用餐桌次", val: item.tableNo || "未指定" },
-        { label: "主考官", val: item.examiner || "未指定" },
-        { label: "考場", val: item.examRoom || "未指定" },
-        { label: "結束打掃區域", val: item.cleaningArea || "未指定" },
-        { label: "家庭代表", val: item.familyRep || "未指定" },
-        { label: "獎項", val: item.award || "無" }
-      ];
+      const exactMatches = members.filter(m => m.name === q);
+      const baseMatches = exactMatches.length > 0
+        ? exactMatches
+        : members.filter(m => m.name.includes(q));
 
-      detailGrid.innerHTML = fields.map(f => `
-        <div class="detail-item">
-          <div class="detail-label">${f.label}</div>
-          <div class="detail-val">${f.val}</div>
-        </div>
-      `).join("");
-    }
+      if (baseMatches.length === 0) return [];
 
-    function applyMemberToForm(item, scrollToTop = false) {
-      if (!item) return;
-      formName.value = item.name || "";
-      formClass.value = item.className || "";
-      if (item.role) {
-        if (!Array.from(formRole.options).some(o => o.value === item.role)) {
-          const opt = document.createElement("option");
-          opt.value = item.role;
-          opt.textContent = item.role;
-          formRole.appendChild(opt);
+      // 收集關聯的家庭代表名稱（含查詢本人姓名與其 familyRep）
+      const familyReps = new Set();
+      baseMatches.forEach(m => {
+        if (m.familyRep) familyReps.add(m.familyRep.trim());
+        familyReps.add(m.name.trim());
+      });
+
+      const relatedMap = new Map();
+      baseMatches.forEach(m => relatedMap.set(personKey(m), m));
+
+      members.forEach(m => {
+        const rep = (m.familyRep || "").trim();
+        if (rep && familyReps.has(rep)) {
+          relatedMap.set(personKey(m), m);
         }
-        formRole.value = item.role;
+      });
+
+      return Array.from(relatedMap.values());
+    }
+
+    function renderFamilyCards() {
+      const q = nameInput.value.trim();
+      if (!q) {
+        familyHint.textContent = "輸入姓名後，將顯示本人與同家庭代表關聯人員的完整資料，請勾選要報到的人員。";
+        familyCards.innerHTML = "";
+        submitCheckinBtn.style.display = "none";
+        return;
       }
-      formTable.value = item.tableNo || "";
-      formExam.value = item.examRoom || "";
-      formClean.value = item.cleaningArea || "";
 
-      const noteParts = [];
-      if (item.examiner) noteParts.push(`主考官：${item.examiner}`);
-      if (item.familyRep) noteParts.push(`家庭代表：${item.familyRep}`);
-      if (item.award) noteParts.push(`獎項：${item.award}`);
-      formNote.value = noteParts.join("；");
+      const group = findRelatedFamily(q);
+      if (group.length === 0) {
+        familyHint.textContent = `查無「${q}」的名單資料，請確認姓名或洽現場報到組。`;
+        familyCards.innerHTML = "";
+        submitCheckinBtn.style.display = "none";
+        return;
+      }
 
-      renderDetailPanel(item);
+      const repNames = Array.from(new Set(group.map(g => g.familyRep).filter(Boolean)));
+      familyHint.textContent = repNames.length > 0
+        ? `已帶出「${repNames.join("、")}」關聯人員共 ${group.length} 位（預設不勾選，請自行勾選要報到的人員）：`
+        : `已帶出 ${group.length} 位人員（預設不勾選，請自行勾選要報到的人員）：`;
 
-      if (scrollToTop) {
-        document.getElementById("checkinCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      familyCards.innerHTML = "";
+      group.forEach(item => {
+        const key = personKey(item);
+        const isSelected = selectedKeys.has(key);
+
+        const card = document.createElement("div");
+        card.className = `person-card ${isSelected ? "selected" : ""}`;
+
+        const top = document.createElement("div");
+        top.className = "person-top";
+
+        const checkLabel = document.createElement("label");
+        checkLabel.className = "check-label";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = isSelected;
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) {
+            selectedKeys.add(key);
+          } else {
+            selectedKeys.delete(key);
+          }
+          renderFamilyCards();
+        });
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = item.name;
+
+        checkLabel.appendChild(checkbox);
+        checkLabel.appendChild(nameSpan);
+
+        const statusBadge = document.createElement("span");
+        statusBadge.className = `badge ${item.checked ? "done" : "todo"}`;
+        statusBadge.textContent = item.checked ? `已報到 ${item.checkinTime || ""}` : "未報到";
+
+        top.appendChild(checkLabel);
+        top.appendChild(statusBadge);
+
+        const grid = document.createElement("div");
+        grid.className = "info-grid";
+        grid.innerHTML = `
+          <div class="info-cell"><span>姓名：</span><strong>${item.name || "—"}</strong></div>
+          <div class="info-cell"><span>職責/角色：</span><strong>${item.role || "—"}</strong></div>
+          <div class="info-cell"><span>讀經班班名：</span><strong>${item.className || "—"}</strong></div>
+          <div class="info-cell"><span>用餐桌次：</span><strong>${item.tableNo || "未指定"}</strong></div>
+          <div class="info-cell"><span>主考官：</span><strong>${item.examiner || "未指定"}</strong></div>
+          <div class="info-cell"><span>考場：</span><strong>${item.examRoom || "未指定"}</strong></div>
+          <div class="info-cell"><span>獎項：</span><strong>${item.award || "無"}</strong></div>
+          <div class="info-cell"><span>家庭代表：</span><strong>${item.familyRep || "未指定"}</strong></div>
+          <div class="info-cell" style="grid-column: 1 / -1;"><span>結束打掃區域：</span><strong>${item.cleaningArea || "未指定"}</strong></div>
+        `;
+
+        card.appendChild(top);
+        card.appendChild(grid);
+
+        if (item.checked) {
+          const actions = document.createElement("div");
+          actions.className = "person-actions";
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "cancel-btn";
+          cancelBtn.textContent = "取消報到";
+          cancelBtn.addEventListener("click", () => handleCancelCheckin(item));
+          actions.appendChild(cancelBtn);
+          card.appendChild(actions);
+        }
+
+        familyCards.appendChild(card);
+      });
+
+      submitCheckinBtn.style.display = "block";
+    }
+
+    async function handleCancelCheckin(item) {
+      const confirmed = confirm(`確定要取消「${item.name}（${item.className}）」的報到嗎？`);
+      if (!confirmed) return;
+
+      statusMsg.className = "status-msg";
+      statusMsg.style.display = "none";
+
+      try {
+        await fetch(ENDPOINT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "cancel",
+            className: item.className,
+            name: item.name
+          })
+        });
+
+        members = members.map(m => {
+          if (personKey(m) === personKey(item)) {
+            return { ...m, checked: false, checkinTime: "" };
+          }
+          return m;
+        });
+
+        renderSummaryAndClasses();
+        renderFamilyCards();
+
+        statusMsg.className = "status-msg ok";
+        statusMsg.innerHTML = `已取消 <strong>${item.name}</strong> 的報到紀錄。`;
+
+        setTimeout(syncFromSheet, 1500);
+      } catch (err) {
+        statusMsg.className = "status-msg err";
+        statusMsg.textContent = "取消報到時發生網路問題，請稍後再試。";
       }
     }
 
-    formName.addEventListener("input", () => {
-      const q = formName.value.trim();
-      if (!q) {
-        renderDetailPanel(null);
+    submitCheckinBtn.addEventListener("click", async () => {
+      statusMsg.className = "status-msg";
+      statusMsg.style.display = "none";
+
+      const targets = members.filter(m => selectedKeys.has(personKey(m)));
+      if (targets.length === 0) {
+        statusMsg.className = "status-msg err";
+        statusMsg.textContent = "請先勾選至少一位要報到的人員。";
         return;
       }
-      const exact = members.find(m => m.name === q);
-      const partial = exact || members.find(m => m.name.includes(q));
-      if (exact) {
-        applyMemberToForm(exact, false);
-      } else if (partial) {
-        renderDetailPanel(partial);
-      } else {
-        renderDetailPanel(null);
+
+      submitCheckinBtn.disabled = true;
+      submitCheckinBtn.textContent = "報到傳送中...";
+
+      try {
+        const nowStr = new Date().toLocaleTimeString("zh-TW", { hour12: false });
+
+        for (const p of targets) {
+          await fetch(ENDPOINT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "checkin",
+              className: p.className,
+              name: p.name,
+              role: p.role,
+              tableNo: p.tableNo,
+              examRoom: p.examRoom,
+              cleaningArea: p.cleaningArea
+            })
+          });
+        }
+
+        const targetSet = new Set(targets.map(personKey));
+        members = members.map(m => {
+          if (targetSet.has(personKey(m))) {
+            return { ...m, checked: true, checkinTime: nowStr };
+          }
+          return m;
+        });
+
+        // 送出後清空勾選狀態，方便下一位家長操作
+        selectedKeys.clear();
+        renderSummaryAndClasses();
+        renderFamilyCards();
+
+        statusMsg.className = "status-msg ok";
+        statusMsg.innerHTML = `
+          <strong>報到完成（共 ${targets.length} 位）：</strong><br>
+          ${targets.map(t => `${t.name}（${t.className}・桌次：${t.tableNo || "未指定"}・考場：${t.examRoom || "未指定"}・打掃：${t.cleaningArea || "未指定"}）`).join("<br>")}
+        `;
+
+        setTimeout(syncFromSheet, 1500);
+      } catch (err) {
+        statusMsg.className = "status-msg err";
+        statusMsg.textContent = "送出報到時發生網路問題，請稍後再試。";
+      } finally {
+        submitCheckinBtn.disabled = false;
+        submitCheckinBtn.textContent = "送出勾選人員報到";
       }
     });
 
@@ -592,7 +708,6 @@
       totalPctText.textContent = `${totalPct}%`;
       totalProgressBar.style.width = `${totalPct}%`;
 
-      // 依試算表原本出現的班級順序分組
       const classOrder = [];
       const classMap = new Map();
       members.forEach(m => {
@@ -626,45 +741,73 @@
           <div class="progress-track" style="height:8px; margin-bottom:4px;">
             <div class="progress-fill" style="width:${pct}%;"></div>
           </div>
-          <div style="font-size:12px; color:#6b7280;">${isOpen ? "點擊收合名單" : "點擊在下方展開名單（未到排前面）"}</div>
+          <div style="font-size:12px; color:#6e655f;">${isOpen ? "點擊收合名單" : "點擊在下方展開名單（未到排前面）"}</div>
         `;
 
         const panel = document.createElement("div");
-        panel.className = `class-expand-panel ${isOpen ? "open" : ""}`;
+        panel.className = `class-panel ${isOpen ? "open" : ""}`;
 
         // 未到排前面，已報到排後面
         const sortedMembers = [...list].sort((a, b) => Number(a.checked) - Number(b.checked));
 
         sortedMembers.forEach(item => {
           const row = document.createElement("div");
-          row.className = "member-row";
+          row.className = "roster-row";
 
-          const left = document.createElement("div");
-          left.innerHTML = `
-            <div class="member-title">
-              ${item.name}
-              <span class="badge role">${item.role || "人員"}</span>
-              ${item.checked
-                ? `<span class="badge checked">已報到 ${item.checkinTime || ""}</span>`
-                : `<span class="badge uncheck">未報到</span>`}
-            </div>
-            <div class="member-sub">
-              桌次：${item.tableNo || "未排"} ｜ 主考官：${item.examiner || "未排"} ｜ 考場：${item.examRoom || "未排"}<br>
-              打掃：${item.cleaningArea || "未排"} ｜ 家庭代表：${item.familyRep || "未排"}${item.award ? ` ｜ 獎項：${item.award}` : ""}
-            </div>
+          const top = document.createElement("div");
+          top.className = "roster-top";
+
+          const titleLeft = document.createElement("div");
+          titleLeft.innerHTML = `
+            <strong>${item.name}</strong>
+            <span class="badge" style="background:#f7ece4; color:#a9633e;">${item.role || "人員"}</span>
+            ${item.checked
+              ? `<span class="badge done">已報到 ${item.checkinTime || ""}</span>`
+              : `<span class="badge todo">未報到</span>`}
           `;
 
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "btn-pick";
-          btn.textContent = "帶入報到";
-          btn.addEventListener("click", (ev) => {
+          const btnGroup = document.createElement("div");
+          btnGroup.style.display = "flex";
+          btnGroup.style.gap = "6px";
+
+          const pickBtn = document.createElement("button");
+          pickBtn.type = "button";
+          pickBtn.className = "mini-btn";
+          pickBtn.textContent = "查詢／帶入";
+          pickBtn.addEventListener("click", (ev) => {
             ev.stopPropagation();
-            applyMemberToForm(item, true);
+            selectedKeys.clear();
+            nameInput.value = item.name;
+            renderFamilyCards();
+            document.getElementById("checkinCard").scrollIntoView({ behavior: "smooth", block: "start" });
           });
 
-          row.appendChild(left);
-          row.appendChild(btn);
+          btnGroup.appendChild(pickBtn);
+
+          if (item.checked) {
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "cancel-btn";
+            cancelBtn.textContent = "取消報到";
+            cancelBtn.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              handleCancelCheckin(item);
+            });
+            btnGroup.appendChild(cancelBtn);
+          }
+
+          top.appendChild(titleLeft);
+          top.appendChild(btnGroup);
+
+          const sub = document.createElement("div");
+          sub.style.fontSize = "12.5px";
+          sub.style.color = "#6e655f";
+          sub.style.marginTop = "5px";
+          sub.style.lineHeight = "1.5";
+          sub.textContent = `桌次：${item.tableNo || "未指定"} ｜ 主考官：${item.examiner || "未指定"} ｜ 考場：${item.examRoom || "未指定"} ｜ 打掃：${item.cleaningArea || "未指定"} ｜ 家庭代表：${item.familyRep || "未指定"}${item.award ? ` ｜ 獎項：${item.award}` : ""}`;
+
+          row.appendChild(top);
+          row.appendChild(sub);
           panel.appendChild(row);
         });
 
@@ -686,7 +829,6 @@
         const res = await fetch(`${ENDPOINT_URL}?t=${Date.now()}`, { method: "GET" });
         const json = await res.json();
         if (json && json.ok && Array.isArray(json.members) && json.members.length > 0) {
-          // 保留試算表順序，並更新各員的已報到狀態與時間
           const remoteMap = new Map();
           json.members.forEach(rm => {
             remoteMap.set(`${(rm.className || "").trim()}__${(rm.name || "").trim()}`, rm);
@@ -716,83 +858,23 @@
           });
 
           renderSummaryAndClasses();
+          if (nameInput.value.trim()) {
+            renderFamilyCards();
+          }
         }
         const nowStr = new Date().toLocaleTimeString("zh-TW", { hour12: false });
         lastSyncText.textContent = `最後更新：${nowStr}（每 20 秒自動同步）`;
       } catch (err) {
-        lastSyncText.textContent = "同步逾時，目前顯示最新本機資料";
+        lastSyncText.textContent = "同步逾時，目前顯示最新資料";
       } finally {
         syncBtn.disabled = false;
         syncBtn.textContent = "立即同步實到";
       }
     }
 
-    document.getElementById("checkinForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      statusMsg.className = "status-msg";
-      statusMsg.style.display = "none";
-
-      const payload = {
-        className: formClass.value.trim(),
-        name: formName.value.trim(),
-        role: formRole.value.trim(),
-        tableNo: formTable.value.trim(),
-        examRoom: formExam.value.trim(),
-        cleaningArea: formClean.value.trim(),
-        note: formNote.value.trim()
-      };
-
-      if (!payload.className || !payload.name) {
-        statusMsg.className = "status-msg err";
-        statusMsg.textContent = "請先填寫「讀經班班名」與「姓名」。";
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "報到傳送中...";
-
-      try {
-        await fetch(ENDPOINT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-
-        const timeNow = new Date().toLocaleTimeString("zh-TW", { hour12: false });
-        members = members.map(m => {
-          const sameName = m.name === payload.name;
-          const sameClass = !payload.className || m.className === payload.className;
-          if (sameName && sameClass) {
-            return { ...m, checked: true, checkinTime: timeNow };
-          }
-          return m;
-        });
-
-        renderSummaryAndClasses();
-
-        statusMsg.className = "status-msg ok";
-        statusMsg.innerHTML = `
-          <strong>報到完成！</strong><br>
-          ${payload.className}｜${payload.name}（${payload.role}）<br>
-          ${payload.tableNo ? `用餐桌次：${payload.tableNo}<br>` : ""}
-          ${payload.examRoom ? `考場：${payload.examRoom}<br>` : ""}
-          ${payload.cleaningArea ? `結束打掃區域：${payload.cleaningArea}` : ""}
-        `;
-
-        formName.value = "";
-        formNote.value = "";
-        renderDetailPanel(null);
-
-        // 稍後再向試算表同步一次確認 J/K 欄寫入結果
-        setTimeout(syncFromSheet, 1500);
-      } catch (err) {
-        statusMsg.className = "status-msg err";
-        statusMsg.textContent = "送出時發生網路問題，請稍後再試或請報到組協助。";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "送出報到";
-      }
+    nameInput.addEventListener("input", () => {
+      selectedKeys.clear();
+      renderFamilyCards();
     });
 
     syncBtn.addEventListener("click", syncFromSheet);
