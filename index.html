@@ -479,7 +479,7 @@
       color: var(--text);
     }
     .notice-list li {
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .highlight-tag {
       display: inline-block;
@@ -490,6 +490,155 @@
       padding: 1px 8px;
       border-radius: 6px;
       margin-right: 4px;
+    }
+    .highlight-tag.pine {
+      background-color: var(--pine-soft);
+      color: var(--pine-dark);
+    }
+
+    /* 10 樓平面配置圖樣式 */
+    .floorplan-wrap {
+      border: 2.5px solid #334155;
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .fp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      grid-template-rows: auto 24px auto;
+      gap: 6px;
+    }
+    .fp-room {
+      border: 2px solid #475569;
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 84px;
+    }
+    .fp-room-no {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .fp-room-role {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .fp-room-sub {
+      font-size: 11px;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .fp-101 {
+      background-color: #fef9c3;
+      border-color: #eab308;
+      color: #854d0e;
+    }
+    .fp-103 {
+      background-color: #dcfce7;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .fp-105 {
+      grid-row: 1 / 4;
+      grid-column: 3;
+      background-color: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+      position: relative;
+    }
+    .fp-stage-bar {
+      position: absolute;
+      right: 4px;
+      top: 22%;
+      bottom: 22%;
+      width: 6px;
+      background-color: #0284c7;
+      border-radius: 4px;
+    }
+    .fp-corridor {
+      grid-column: 1 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
+      background-color: #f8fafc;
+      border-radius: 6px;
+      letter-spacing: 2px;
+    }
+    .fp-wood {
+      background-color: #fffbeb;
+      border-color: #d97706;
+      color: #92400e;
+    }
+    .fp-wood .fp-room-sub {
+      background-color: #fde68a;
+      color: #78350f;
+    }
+    .fp-note {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #92400e;
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+
+    .scoring-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .score-row {
+      background-color: #fcfdfb;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .score-row.pass {
+      background-color: #f0fdf4;
+      border-color: #86efac;
+    }
+    .score-row.fair {
+      background-color: #fefce8;
+      border-color: #fde047;
+    }
+    .score-badge {
+      display: inline-block;
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .score-badge.pass {
+      background-color: var(--pine);
+      color: #ffffff;
+    }
+    .score-badge.fair {
+      background-color: #eab308;
+      color: #ffffff;
+    }
+    .score-badge.retry {
+      background-color: #94a3b8;
+      color: #ffffff;
     }
     .schedule-item {
       display: flex;
@@ -613,6 +762,8 @@
       .sq-name { font-size: 14.5px; }
       .sq-ratio { font-size: 16.5px; }
       .sch-time { min-width: 88px; font-size: 13px; }
+      .fp-room-no { font-size: 15.5px; }
+      .fp-room-role { font-size: 12px; }
     }
   </style>
 </head>
@@ -684,10 +835,72 @@
           <li><strong>活動日期：</strong>2026 年 12 月 6 日（星期日）12:00 – 16:30</li>
           <li><strong>活動地點：</strong>基礎忠恕先天道院板橋區（新北市中和區中山路二段 346 號 10 樓）</li>
           <li><span class="highlight-tag">報到打卡</span><strong>11:30 起開放報到打卡</strong>，無需至服務台排隊簽到，抵達 <strong>1 樓</strong>即可直接用手機點選姓名完成打卡。</li>
+          <li><span class="highlight-tag pine">讀經護照</span>本次會考<strong>未帶讀經護照亦可正常應考</strong>；若家中有留存讀經護照，歡迎當天帶來交給工作人員協助登記本次成績，並<strong>建議交由中和堂集中保管</strong>，避免日後遺失或找不到。</li>
           <li><span class="highlight-tag">開車停車</span>中和堂 <strong>B1、B2</strong> 皆可停車，請依現場交通組引導停放。</li>
           <li><span class="highlight-tag">捷運步行</span>搭乘<strong>捷運環狀線</strong>至<strong>「中和站」</strong>或<strong>「橋和站」</strong>下車，步行約 <strong>5 分鐘</strong>即可抵達。</li>
           <li><span class="highlight-tag">午餐與會考</span>12:00 起進行蔬食午餐與規則說明；13:50 起分流至 102、104 教室進行單科背誦，背誦結束後可至 101 教室參加聖誕餅乾 DIY。</li>
         </ul>
+      </div>
+
+      <!-- 中和堂 10 樓空間配置平面圖 -->
+      <div class="card">
+        <div class="card-title">中和堂 10 樓平面配置圖</div>
+        <div class="floorplan-wrap">
+          <div class="fp-grid">
+            <div class="fp-room fp-101">
+              <div class="fp-room-no">101</div>
+              <div class="fp-room-role">餅乾 DIY</div>
+            </div>
+            <div class="fp-room fp-103">
+              <div class="fp-room-no">103</div>
+              <div class="fp-room-role">座位區</div>
+              <div class="fp-room-sub" style="background:#bbf7d0; color:#14532d;">賜導／拜師禮</div>
+            </div>
+            <div class="fp-room fp-105">
+              <div class="fp-stage-bar" title="主舞台方向"></div>
+              <div class="fp-room-no">105</div>
+              <div class="fp-room-role">舞台區</div>
+              <div class="fp-room-sub" style="background:#fecaca; color:#7f1d1d;">表演／頒獎</div>
+            </div>
+
+            <div class="fp-corridor">走 道 動 線</div>
+
+            <div class="fp-room fp-wood">
+              <div class="fp-room-no">102</div>
+              <div class="fp-room-role">兒童考場</div>
+              <div class="fp-room-sub">木頭地板</div>
+            </div>
+            <div class="fp-room fp-wood">
+              <div class="fp-room-no">104</div>
+              <div class="fp-room-role">成人考場</div>
+              <div class="fp-room-sub">木頭地板</div>
+            </div>
+          </div>
+        </div>
+        <div class="fp-note">
+          🧦 <strong>貼心提醒：</strong><strong>102 兒童考場</strong>與 <strong>104 成人考場</strong>皆為木頭地板，進入教室需脫鞋，建議考生與陪考家長當天穿著襪子。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">讀經會考評鑑標準說明</div>
+        <p style="font-size:13.5px; color:var(--muted); margin:0 0 10px; line-height:1.5;">
+          主考官將依<strong>背誦正確度、流暢度及音量表達</strong>進行綜合評鑑：
+        </p>
+        <div class="scoring-box">
+          <div class="score-row pass">
+            <span class="score-badge pass">○ 通過</span>
+            <strong>正式通過認證：</strong>能完整背誦指定段落，過程順暢、不需頻繁提示，且音量清晰。
+          </div>
+          <div class="score-row fair">
+            <span class="score-badge fair">△ 尚可</span>
+            <strong>鼓勵再接再厲：</strong>大致能背出內容，但偶有卡頓或需主考官多次提示，建議熟練後於下次再挑戰認證。
+          </div>
+          <div class="score-row">
+            <span class="score-badge retry">✕ 待加強</span>
+            <strong>持續累積練習：</strong>尚無法連貫背誦，鼓勵回家多複習，下次再來參加。
+          </div>
+        </div>
       </div>
 
       <div class="card">
@@ -709,7 +922,7 @@
         <div class="schedule-item">
           <div class="sch-time">13:30–13:35</div>
           <div class="sch-body">
-            <div class="sch-title">點傳師賜導 <span class="sch-room">103 教室</span></div>
+            <div class="sch-title">點傳師賜導 <span class="sch-room">103 座位區</span></div>
           </div>
         </div>
         <div class="schedule-item">
@@ -721,15 +934,15 @@
         <div class="schedule-item">
           <div class="sch-time">13:45–13:50</div>
           <div class="sch-body">
-            <div class="sch-title">拜師禮 <span class="sch-room">103 教室</span></div>
+            <div class="sch-title">拜師禮 <span class="sch-room">103 座位區</span></div>
             <div class="sch-desc">向孔子像鞠躬</div>
           </div>
         </div>
         <div class="schedule-item">
           <div class="sch-time">13:50–14:30</div>
           <div class="sch-body">
-            <div class="sch-title">單科背誦 <span class="sch-room">102、104 教室</span></div>
-            <div class="sch-desc">背誦人員至背誦教室進行會考</div>
+            <div class="sch-title">單科背誦 <span class="sch-room">102 兒童／104 成人</span></div>
+            <div class="sch-desc">背誦人員至對應考場進行會考（木頭地板需脫鞋）</div>
           </div>
         </div>
         <div class="schedule-item">
@@ -742,14 +955,14 @@
         <div class="schedule-item">
           <div class="sch-time">14:30–14:45</div>
           <div class="sch-body">
-            <div class="sch-title">讀經班影片</div>
+            <div class="sch-title">讀經班影片 <span class="sch-room">105 舞台區</span></div>
             <div class="sch-desc">播放各班學習、背誦及活動紀錄（每班 3 分鐘內）</div>
           </div>
         </div>
         <div class="schedule-item">
           <div class="sch-time">14:45–15:00</div>
           <div class="sch-body">
-            <div class="sch-title">表演節目</div>
+            <div class="sch-title">表演節目 <span class="sch-room">105 舞台區</span></div>
             <div class="sch-desc">特色表演，展現班級特色</div>
           </div>
         </div>
@@ -763,14 +976,14 @@
         <div class="schedule-item">
           <div class="sch-time">15:05–15:30</div>
           <div class="sch-body">
-            <div class="sch-title">合班表揚</div>
+            <div class="sch-title">合班表揚 <span class="sch-room">105 舞台區</span></div>
             <div class="sch-desc">各班表揚</div>
           </div>
         </div>
         <div class="schedule-item">
           <div class="sch-time">15:30–15:40</div>
           <div class="sch-body">
-            <div class="sch-title">會考學員表揚</div>
+            <div class="sch-title">會考學員表揚 <span class="sch-room">105 舞台區</span></div>
             <div class="sch-desc">頒發背誦優異</div>
           </div>
         </div>
@@ -784,7 +997,7 @@
         <div class="schedule-item">
           <div class="sch-time">15:50–16:00</div>
           <div class="sch-body">
-            <div class="sch-title">結班＆合影</div>
+            <div class="sch-title">結班＆合影 <span class="sch-room">105 舞台區</span></div>
             <div class="sch-desc">活動總結、合影留念</div>
           </div>
         </div>
