@@ -61,7 +61,7 @@
       color: #f0fdf4;
     }
 
-    /* 頂部 3 分頁導覽列（資訊站風格） */
+    /* 頂部 3 分頁導覽列 */
     .nav-tabs {
       display: flex;
       gap: 8px;
@@ -172,6 +172,22 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+    }
+    .time-banner {
+      background-color: var(--gold-soft);
+      border: 1.5px solid #fde047;
+      color: #854d0e;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .time-banner.open {
+      background-color: var(--pine-soft);
+      border-color: #86efac;
+      color: var(--pine-dark);
     }
     .card-title {
       font-size: 16.5px;
@@ -302,7 +318,9 @@
       background-color: var(--berry-dark);
     }
     .btn-submit:disabled {
-      opacity: 0.6;
+      background-color: #cbd5e1;
+      color: #475569;
+      opacity: 1;
       cursor: not-allowed;
     }
     .status-msg {
@@ -521,7 +539,7 @@
       line-height: 1.45;
     }
 
-    /* 第 3 頁：各班名單一覽（資訊站徽章風格） */
+    /* 第 3 頁：各班名單一覽 */
     .filter-pills {
       display: flex;
       flex-wrap: wrap;
@@ -603,7 +621,7 @@
     <div class="header-box">
       <div class="header-sub">基礎忠恕先天道院板橋區｜親子讀經班</div>
       <h1>12/6 讀經會考暨成果展資訊站</h1>
-      <p>2026/12/06（日）12:00–16:30｜新北市中和區中山路二段 346 號 10 樓</p>
+      <p>2026/12/06（日）11:30 開放報到打卡｜12:00–16:30 活動進行</p>
     </div>
 
     <!-- 頂部 3 分頁切換 -->
@@ -636,6 +654,10 @@
       <!-- 報到操作區 -->
       <div class="card" id="checkinCard">
         <div class="card-title">查詢座位、考場與報到</div>
+        <div id="checkinTimeBanner" class="time-banner">
+          報到開放時間：<strong>2026/12/06（日）11:30 起</strong>（抵達 1 樓大廳即可使用手機打卡；目前可先查詢桌次與考場）
+        </div>
+
         <label for="nameInput">輸入姓名（自動帶出同家庭代表家人）</label>
         <input id="nameInput" type="text" list="nameDatalist" placeholder="請輸入姓名（例如：許玉鈴）" autocomplete="off" />
         <datalist id="nameDatalist"></datalist>
@@ -661,6 +683,7 @@
         <ul class="notice-list">
           <li><strong>活動日期：</strong>2026 年 12 月 6 日（星期日）12:00 – 16:30</li>
           <li><strong>活動地點：</strong>基礎忠恕先天道院板橋區（新北市中和區中山路二段 346 號 10 樓）</li>
+          <li><span class="highlight-tag">報到打卡</span><strong>11:30 起開放報到打卡</strong>，無需至服務台排隊簽到，抵達 <strong>1 樓</strong>即可直接用手機點選姓名完成打卡。</li>
           <li><span class="highlight-tag">開車停車</span>中和堂 <strong>B1、B2</strong> 皆可停車，請依現場交通組引導停放。</li>
           <li><span class="highlight-tag">捷運步行</span>搭乘<strong>捷運環狀線</strong>至<strong>「中和站」</strong>或<strong>「橋和站」</strong>下車，步行約 <strong>5 分鐘</strong>即可抵達。</li>
           <li><span class="highlight-tag">午餐與會考</span>12:00 起進行蔬食午餐與規則說明；13:50 起分流至 102、104 教室進行單科背誦，背誦結束後可至 101 教室參加聖誕餅乾 DIY。</li>
@@ -669,6 +692,13 @@
 
       <div class="card">
         <div class="card-title">12 月 6 日活動詳細流程</div>
+        <div class="schedule-item">
+          <div class="sch-time">11:30 起</div>
+          <div class="sch-body">
+            <div class="sch-title">開放手機報到打卡 <span class="sch-room">1 樓大廳</span></div>
+            <div class="sch-desc">抵達 1 樓即可直接開啟本網頁打卡報到，並確認桌次與考場</div>
+          </div>
+        </div>
         <div class="schedule-item">
           <div class="sch-time">12:00–13:30</div>
           <div class="sch-body">
@@ -784,6 +814,9 @@
   <script>
     const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwhU2GfWigFqdwUhXj2U4J2YfopGFtuYWOXMZC8ttRLOEciH5XyVz_7goAEd-98GRoA/exec";
 
+    // 設定報到開放時間：2026 年 12 月 6 日 11:30:00（台灣時間 +08:00）
+    const CHECKIN_OPEN_TIME = new Date("2026-12-06T11:30:00+08:00");
+
     let members = [];
     let expandedClass = null;
     let selectedKeys = new Set();
@@ -795,6 +828,7 @@
     const lastSyncText = document.getElementById("lastSyncText");
     const syncBtn = document.getElementById("syncBtn");
 
+    const checkinTimeBanner = document.getElementById("checkinTimeBanner");
     const nameInput = document.getElementById("nameInput");
     const nameDatalist = document.getElementById("nameDatalist");
     const familyHint = document.getElementById("familyHint");
@@ -806,6 +840,25 @@
     const dirSearchInput = document.getElementById("dirSearchInput");
     const dirFilterPills = document.getElementById("dirFilterPills");
     const dirListContainer = document.getElementById("dirListContainer");
+
+    function isCheckinOpenNow() {
+      return new Date() >= CHECKIN_OPEN_TIME;
+    }
+
+    function updateCheckinAvailabilityUI() {
+      const open = isCheckinOpenNow();
+      if (open) {
+        checkinTimeBanner.className = "time-banner open";
+        checkinTimeBanner.innerHTML = `✅ <strong>現場報到已開放</strong>（抵達 1 樓大廳即可勾選人員送出報到）`;
+        submitCheckinBtn.disabled = false;
+        submitCheckinBtn.textContent = "送出勾選人員報到";
+      } else {
+        checkinTimeBanner.className = "time-banner";
+        checkinTimeBanner.innerHTML = `⏰ 報到開放時間：<strong>2026/12/06（日）11:30 起</strong>（抵達 1 樓即可打卡；目前可先查詢桌次與考場）`;
+        submitCheckinBtn.disabled = true;
+        submitCheckinBtn.textContent = "12/06（日）11:30 開放報到打卡";
+      }
+    }
 
     // 頂部 3 分頁切換邏輯
     document.querySelectorAll(".nav-tab").forEach(btn => {
@@ -970,6 +1023,7 @@
       });
 
       submitCheckinBtn.style.display = "block";
+      updateCheckinAvailabilityUI();
     }
 
     async function handleCancelCheckin(item) {
@@ -1015,6 +1069,12 @@
     submitCheckinBtn.addEventListener("click", async () => {
       statusMsg.className = "status-msg";
       statusMsg.style.display = "none";
+
+      if (!isCheckinOpenNow()) {
+        statusMsg.className = "status-msg err";
+        statusMsg.textContent = "尚未到開放時間（2026/12/06 11:30 才開放現場報到打卡）。";
+        return;
+      }
 
       const targets = members.filter(m => selectedKeys.has(personKey(m)));
       if (targets.length === 0) {
@@ -1070,8 +1130,7 @@
         statusMsg.className = "status-msg err";
         statusMsg.textContent = "送出報到時發生網路問題，請稍後再試。";
       } finally {
-        submitCheckinBtn.disabled = false;
-        submitCheckinBtn.textContent = "送出勾選人員報到";
+        updateCheckinAvailabilityUI();
       }
     });
 
@@ -1354,6 +1413,9 @@
     window.addEventListener("resize", () => {
       if (members.length > 0) renderSummaryAndClasses();
     });
+
+    updateCheckinAvailabilityUI();
+    setInterval(updateCheckinAvailabilityUI, 15000);
 
     syncFromSheet();
     setInterval(syncFromSheet, 20000);
