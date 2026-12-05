@@ -189,11 +189,32 @@
       border-color: #86efac;
       color: var(--pine-dark);
     }
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+    }
     .card-title {
       font-size: 16.5px;
       font-weight: 800;
       color: var(--pine-dark);
       margin: 0 0 12px;
+    }
+    .card-title-row .card-title {
+      margin: 0;
+    }
+    .walkin-toggle-btn {
+      background-color: var(--gold-soft);
+      color: #854d0e;
+      border: 1.5px solid #facc15;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
     label {
       display: block;
@@ -202,7 +223,7 @@
       margin-bottom: 6px;
       color: var(--text);
     }
-    input[type="text"] {
+    input[type="text"], select {
       width: 100%;
       font-size: 17px;
       padding: 12px 14px;
@@ -211,7 +232,7 @@
       background-color: #ffffff;
       color: var(--text);
     }
-    input[type="text"]:focus {
+    input[type="text"]:focus, select:focus {
       outline: none;
       border-color: var(--berry);
     }
@@ -323,6 +344,62 @@
       opacity: 1;
       cursor: not-allowed;
     }
+
+    /* 現場臨時補登卡片樣式 */
+    .walkin-panel {
+      background-color: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+    .walkin-header {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+    .walkin-sub {
+      font-size: 13px;
+      color: #78350f;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .walkin-field {
+      margin-bottom: 10px;
+    }
+    .walkin-field label {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: #78350f;
+    }
+    .walkin-field input, .walkin-field select {
+      border-color: #fcd34d;
+      font-size: 16px;
+      padding: 10px 12px;
+    }
+    .btn-walkin-submit {
+      width: 100%;
+      background-color: var(--pine);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 16.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn-walkin-submit:hover {
+      background-color: var(--pine-dark);
+    }
+    .btn-walkin-submit:disabled {
+      background-color: #cbd5e1;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
     .status-msg {
       margin-top: 12px;
       padding: 12px 14px;
@@ -804,7 +881,10 @@
 
       <!-- 報到操作區 -->
       <div class="card" id="checkinCard">
-        <div class="card-title">查詢座位、考場與報到</div>
+        <div class="card-title-row">
+          <div class="card-title">查詢座位、考場與報到</div>
+          <button type="button" id="openWalkinBtn" class="walkin-toggle-btn">＋ 現場臨時補登</button>
+        </div>
         <div id="checkinTimeBanner" class="time-banner">
           報到開放時間：<strong>2026/12/06（日）11:30 起</strong>（抵達 1 樓大廳即可使用手機打卡；目前可先查詢桌次與考場）
         </div>
@@ -815,6 +895,41 @@
 
         <div id="familyHint" class="family-hint">輸入姓名後，將顯示本人與同家庭代表關聯人員的完整資料，請勾選要報到的人員。</div>
         <div id="familyCards" class="family-cards"></div>
+
+        <!-- 現場臨時補登區塊（查無此人或點擊右上角按鈕時顯示） -->
+        <div id="walkinPanel" class="walkin-panel" style="display:none;">
+          <div class="walkin-header">➕ 現場臨時補登報到</div>
+          <div class="walkin-sub">若為臨時新增學員、家屬或來賓，請填寫下方資料直接補登進名單並完成報到：</div>
+
+          <div class="walkin-field">
+            <label for="walkinName">姓名 *</label>
+            <input type="text" id="walkinName" placeholder="請輸入姓名" />
+          </div>
+
+          <div class="walkin-field">
+            <label for="walkinClass">所屬讀經班班名</label>
+            <input type="text" id="walkinClass" list="classDatalist" placeholder="可選現有班名，或留白記為「現場臨時」" />
+            <datalist id="classDatalist"></datalist>
+          </div>
+
+          <div class="walkin-field">
+            <label for="walkinRole">職責／角色</label>
+            <select id="walkinRole">
+              <option value="小狀元考生">小狀元考生</option>
+              <option value="家長／家屬">家長／家屬</option>
+              <option value="志工／工作人員">志工／工作人員</option>
+              <option value="貴賓">貴賓</option>
+              <option value="現場補登">其他（現場補登）</option>
+            </select>
+          </div>
+
+          <div class="walkin-field">
+            <label for="walkinFamily">家庭代表（選填，方便與家人同組）</label>
+            <input type="text" id="walkinFamily" placeholder="若與家人同行，可填主要家長姓名" />
+          </div>
+
+          <button type="button" id="submitWalkinBtn" class="btn-walkin-submit">確認現場補登並報到</button>
+        </div>
 
         <button type="button" id="submitCheckinBtn" class="btn-submit" style="display:none;">送出勾選人員報到</button>
         <div id="statusMsg" class="status-msg"></div>
@@ -1013,6 +1128,7 @@
     let expandedClass = null;
     let selectedKeys = new Set();
     let dirSelectedClass = "全部";
+    let manualWalkinOpen = false;
 
     const totalRatioText = document.getElementById("totalRatioText");
     const totalPctText = document.getElementById("totalPctText");
@@ -1023,11 +1139,20 @@
     const checkinTimeBanner = document.getElementById("checkinTimeBanner");
     const nameInput = document.getElementById("nameInput");
     const nameDatalist = document.getElementById("nameDatalist");
+    const classDatalist = document.getElementById("classDatalist");
     const familyHint = document.getElementById("familyHint");
     const familyCards = document.getElementById("familyCards");
     const submitCheckinBtn = document.getElementById("submitCheckinBtn");
     const statusMsg = document.getElementById("statusMsg");
     const classGridContainer = document.getElementById("classGridContainer");
+
+    const openWalkinBtn = document.getElementById("openWalkinBtn");
+    const walkinPanel = document.getElementById("walkinPanel");
+    const walkinName = document.getElementById("walkinName");
+    const walkinClass = document.getElementById("walkinClass");
+    const walkinRole = document.getElementById("walkinRole");
+    const walkinFamily = document.getElementById("walkinFamily");
+    const submitWalkinBtn = document.getElementById("submitWalkinBtn");
 
     const dirSearchInput = document.getElementById("dirSearchInput");
     const dirFilterPills = document.getElementById("dirFilterPills");
@@ -1052,6 +1177,18 @@
       }
     }
 
+    // 點擊右上角「＋ 現場臨時補登」按鈕
+    openWalkinBtn.addEventListener("click", () => {
+      manualWalkinOpen = !manualWalkinOpen;
+      walkinPanel.style.display = manualWalkinOpen ? "block" : "none";
+      if (manualWalkinOpen) {
+        if (nameInput.value.trim() && !walkinName.value.trim()) {
+          walkinName.value = nameInput.value.trim();
+        }
+        walkinName.focus();
+      }
+    });
+
     // 頂部 3 分頁切換邏輯
     document.querySelectorAll(".nav-tab").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1072,6 +1209,7 @@
       document.getElementById("tabCheckin").classList.add("active");
 
       selectedKeys.clear();
+      manualWalkinOpen = false;
       nameInput.value = name;
       renderFamilyCards();
       document.getElementById("checkinCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1088,6 +1226,14 @@
         const opt = document.createElement("option");
         opt.value = n;
         nameDatalist.appendChild(opt);
+      });
+
+      const classes = Array.from(new Set(["現場臨時", ...members.map(m => m.className).filter(Boolean)]));
+      classDatalist.innerHTML = "";
+      classes.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        classDatalist.appendChild(opt);
       });
     }
 
@@ -1127,15 +1273,25 @@
         familyHint.textContent = "輸入姓名後，將顯示本人與同家庭代表關聯人員的完整資料，請勾選要報到的人員。";
         familyCards.innerHTML = "";
         submitCheckinBtn.style.display = "none";
+        walkinPanel.style.display = manualWalkinOpen ? "block" : "none";
         return;
       }
 
       const group = findRelatedFamily(q);
       if (group.length === 0) {
-        familyHint.textContent = `查無「${q}」的名單資料，請確認姓名或按「立即同步實到」更新最新名單。`;
+        familyHint.textContent = `查無「${q}」的預先報名資料，可直接在下方填寫資料完成「現場臨時補登報到」：`;
         familyCards.innerHTML = "";
         submitCheckinBtn.style.display = "none";
+
+        // 自動展開現場臨時補登卡片，並預填搜尋的姓名
+        walkinName.value = q;
+        walkinPanel.style.display = "block";
         return;
+      }
+
+      // 找到人時，若非手動開啟則隱藏補登框
+      if (!manualWalkinOpen) {
+        walkinPanel.style.display = "none";
       }
 
       const repNames = Array.from(new Set(group.map(g => g.familyRep).filter(Boolean)));
@@ -1217,6 +1373,82 @@
       submitCheckinBtn.style.display = "block";
       updateCheckinAvailabilityUI();
     }
+
+    // 送出現場臨時補登並報到
+    submitWalkinBtn.addEventListener("click", async () => {
+      statusMsg.className = "status-msg";
+      statusMsg.style.display = "none";
+
+      const wName = walkinName.value.trim();
+      const wClass = walkinClass.value.trim() || "現場臨時";
+      const wRole = walkinRole.value;
+      const wFamily = walkinFamily.value.trim();
+
+      if (!wName) {
+        statusMsg.className = "status-msg err";
+        statusMsg.textContent = "請先輸入要補登的人員姓名。";
+        return;
+      }
+
+      submitWalkinBtn.disabled = true;
+      submitWalkinBtn.textContent = "補登傳送中...";
+
+      try {
+        const nowStr = new Date().toLocaleTimeString("zh-TW", { hour12: false });
+
+        await fetch(ENDPOINT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "walkin",
+            name: wName,
+            className: wClass,
+            role: wRole,
+            familyRep: wFamily
+          })
+        });
+
+        // 樂觀更新前端名單，讓畫面立刻看到新成員並顯示已報到
+        const newPerson = {
+          name: wName,
+          role: wRole,
+          className: wClass,
+          tableNo: "現場安排",
+          examiner: "",
+          examRoom: "",
+          award: "",
+          familyRep: wFamily,
+          cleaningArea: "",
+          status: "已報到(臨時)",
+          checkinTime: nowStr,
+          checked: true
+        };
+        members.push(newPerson);
+
+        manualWalkinOpen = false;
+        walkinPanel.style.display = "none";
+        walkinName.value = "";
+        walkinFamily.value = "";
+        nameInput.value = wName;
+
+        refreshNameDatalist();
+        renderSummaryAndClasses();
+        renderFamilyCards();
+        renderDirectory();
+
+        statusMsg.className = "status-msg ok";
+        statusMsg.innerHTML = `✅ <strong>現場補登並報到完成：</strong>${wName}（${wClass}・${wRole}）`;
+
+        setTimeout(syncFromSheet, 1800);
+      } catch (err) {
+        statusMsg.className = "status-msg err";
+        statusMsg.textContent = "現場補登時發生網路問題，請稍後再試。";
+      } finally {
+        submitWalkinBtn.disabled = false;
+        submitWalkinBtn.textContent = "確認現場補登並報到";
+      }
+    });
 
     async function handleCancelCheckin(item) {
       const confirmed = confirm(`確定要取消「${item.name}（${item.className}）」的報到嗎？`);
